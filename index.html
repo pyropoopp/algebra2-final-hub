@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra 2 Final Hub</title>
+<style>
+:root{--bg:#0e0e10;--panel:#1b1b1f;--line:#2e2e35;--g:#00e676;--r:#ff3b5c;--y:#ffd600;--o:#ff9100;--m:#d500f9}
+*{box-sizing:border-box}
+body{margin:0;font:600 16px/1.5 "Segoe UI",Inter,system-ui,sans-serif;color:#fff;background:var(--bg);border-top:6px solid;border-image:linear-gradient(90deg,var(--r),var(--o),var(--y),var(--g),var(--m)) 1}
+header{max-width:980px;margin:auto;padding:26px 20px 6px;display:flex;gap:14px;align-items:center}
+.logo{background:var(--y);color:#000;font:900 26px/1 inherit;padding:12px 14px;border-radius:14px;transform:rotate(-4deg);box-shadow:0 4px 0 #a08800}
+h1{font:900 clamp(24px,5vw,36px)/1 inherit;margin:0;letter-spacing:-.5px}
+header p{margin:4px 0 0;color:#9a9aa5}
+nav{display:flex;gap:8px;max-width:980px;margin:14px auto;padding:0 20px;flex-wrap:wrap}
+.btn,nav button{font:800 15px inherit;border:0;background:#fff;color:#000;padding:10px 18px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 4px 0 #8b8b93;transition:transform .08s}
+.btn:active,nav button:active{transform:translateY(3px);box-shadow:0 1px 0 #8b8b93}
+nav button{background:var(--panel);color:#fff;box-shadow:0 4px 0 #000;border:2px solid var(--line)}
+nav button[aria-selected=true]{background:#fff;color:#000;box-shadow:0 4px 0 #8b8b93}
+.btn.p{background:var(--g);box-shadow:0 4px 0 #00873f}
+.btn.s{background:var(--panel);color:#fff;box-shadow:0 4px 0 #000;border:2px solid var(--line)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+main{max-width:980px;margin:auto;padding:0 20px 60px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.fc{min-height:300px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 22px/1.4 inherit;cursor:pointer;background:#fff;color:#000;border-radius:18px;padding:22px;box-shadow:0 6px 0 #8b8b93}
+.fc.back{background:var(--y);box-shadow:0 6px 0 #a08800}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;font:700 16px inherit;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#26262c;color:#fff;cursor:pointer;box-shadow:0 3px 0 #000}
+.opt:hover:not(:disabled){border-color:#fff}
+.opt.good{background:var(--g);color:#000;border-color:var(--g)}
+.opt.bad{background:var(--r);border-color:var(--r)}
+.tag{font-size:14px;color:#9a9aa5}
+.chip{display:inline-block;background:var(--m);color:#fff;font:800 13px inherit;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+h2{font:900 21px/1.2 inherit;margin:0 0 8px}
+select{font:700 15px inherit;padding:9px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:#fff}
+.exp{border-left:5px solid var(--y);padding-left:12px;margin-top:12px;font-weight:600}
+.vid{background:#26262c;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:600}
+.vid b{color:var(--y)}
+.big{font:900 56px/1 inherit;color:var(--g)}
+svg{width:100%;height:auto;display:block;border-radius:14px;background:#000}
+.cap{font-size:13px;color:#9a9aa5;margin:6px 2px 0;word-break:break-word}
+.streak{background:var(--o);color:#000;padding:4px 12px;border-radius:99px;font-weight:900}
+</style></head><body>
+<header><div class="logo">A2</div><div><h1>Algebra 2 Final Hub</h1><p>Semester 2 study mode: learn it, flip it, quiz it.</p></div></header>
+<nav role="tablist" id="nav"></nav>
+<main id="app"></main>
+<script>
+const T=[
+{t:"Remainder Theorem",f:"What does the Remainder Theorem say?",b:"When you divide f(x) by (x − c), the remainder is f(c).",q:"What is the remainder when f(x) = x² − 3x + 5 is divided by (x − 2)?",o:["3","5","−5","1"],a:0,e:"f(2) = 4 − 6 + 5 = 3."},
+{t:"Factor Theorem",f:"What does the Factor Theorem say?",b:"(x − c) is a factor of f(x) exactly when f(c) = 0.",q:"Which shows (x + 3) is a factor of x³ + 27?",o:["f(3) = 0","f(−3) = 0","f(0) = 0","f(27) = 0"],a:1,e:"x + 3 = x − (−3), so test c = −3: (−3)³ + 27 = 0."},
+{t:"Polynomial division (box method)",f:"How does the box method divide polynomials?",b:"Put the divisor along the top. Choose terms that multiply to rebuild the dividend. Those terms, read across the top, are the quotient.",q:"Divide x² + 5x + 6 by x + 2.",o:["x + 2","x + 3","x + 4","x − 3"],a:1,e:"(x + 2)(x + 3) = x² + 5x + 6."},
+{t:"Multiply binomials",f:"How do you multiply two binomials?",b:"FOIL: First, Outer, Inner, Last. Then combine like terms.",q:"(2x + 3)(x − 5) = ?",o:["2x² − 7x − 15","2x² + 7x − 15","2x² − 13x − 15","2x² − 7x + 15"],a:0,e:"2x² − 10x + 3x − 15 = 2x² − 7x − 15."},
+{t:"Simplify by distributing",f:"Simplify 3(x − 2) − 2(4 − x)",b:"Distribute each factor (watch the negative sign), then combine like terms: 5x − 14.",q:"Simplify 4(x + 1) − 3(2x − 5).",o:["−2x + 19","−2x − 11","10x + 19","−2x − 1"],a:0,e:"4x + 4 − 6x + 15 = −2x + 19."},
+{t:"Interpret exponential functions",f:"In f(t) = a·bᵗ, what are a and b?",b:"a is the starting value. b is the growth factor. If b > 1 it grows by (b − 1) per period. If 0 < b < 1 it decays by (1 − b).",q:"In f(t) = 500(1.04)ᵗ, what does 1.04 mean?",o:["Starts at 1.04","Grows 4% per period","Grows 104% per period","Decays 4% per period"],a:1,e:"1.04 = 1 + 0.04, so 4% growth each period."},
+{t:"Rewrite exponential for equivalent rate",f:"How do you rewrite an exponential for a different time period?",b:"Use exponent rules. For example, (1.21)ᵗ = (1.1²)ᵗ = (1.1)²ᵗ. To change the period, put a fraction or multiple in the exponent.",q:"If P = 100(1.21)ᵗ with t in years, which is equivalent?",o:["100(1.1)²ᵗ, or 10% growth per half-year","100(1.1)ᵗ","100(1.42)ᵗ","100(1.21)²ᵗ"],a:0,e:"1.21 = 1.1², so (1.21)ᵗ = (1.1)²ᵗ. That is 10% every half-year."},
+{t:"Half-life and doubling time",f:"What is the formula for half-life and doubling time?",b:"Half-life: A = A₀(1/2)^(t/h). Doubling: A = A₀(2)^(t/d). h and d are the time for one halving or doubling.",q:"80 g of a substance has a half-life of 5 days. How much is left after 15 days?",o:["40 g","20 g","10 g","5 g"],a:2,e:"15 days is 3 half-lives: 80 → 40 → 20 → 10."},
+{t:"Recursive sequences and notation",f:"What does a₁ = 3, aₙ = 2aₙ₋₁ + 1 mean?",b:"Start at 3. Each term is 2 times the previous term plus 1. A recursive rule needs a starting value and a rule using the previous term.",q:"With a₁ = 3 and aₙ = 2aₙ₋₁ + 1, what is a₃?",o:["7","13","15","11"],a:2,e:"a₂ = 2(3) + 1 = 7. a₃ = 2(7) + 1 = 15."},
+{t:"Number of solutions in a system",f:"How many solutions can a system have?",b:"Lines: 1 (cross), 0 (parallel, same slope and different intercept), or infinitely many (same line). A line and a parabola can have 0, 1, or 2 solutions.",q:"How many solutions does y = 2x + 1, y = 2x − 3 have?",o:["One","Two","None","Infinitely many"],a:2,e:"Same slope, different intercepts: parallel lines never meet."},
+{t:"Sum and product of roots",f:"For ax² + bx + c = 0, what are the sum and product of the roots?",b:"Sum = −b/a. Product = c/a.",q:"What are the sum and product of the roots of 2x² − 10x + 8 = 0?",o:["Sum 5, product 4","Sum −5, product 4","Sum 10, product 8","Sum 5, product 8"],a:0,e:"−b/a = 10/2 = 5 and c/a = 8/2 = 4."},
+{t:"nth term of arithmetic sequence",f:"What is the formula for the nth term of an arithmetic sequence?",b:"aₙ = a₁ + (n − 1)d, where d is the common difference.",q:"Find the 10th term of 5, 9, 13, 17, ...",o:["41","45","37","40"],a:0,e:"d = 4. a₁₀ = 5 + 9(4) = 41."},
+{t:"Convert log equation to exponential",f:"How do you convert log_b(x) = y to exponential form?",b:"log_b(x) = y means bʸ = x. The base stays the base, and the log equals the exponent.",q:"Write log₅(25) = 2 in exponential form.",o:["2⁵ = 25","5² = 25","25² = 5","5²⁵ = 2"],a:1,e:"Base 5, exponent 2, result 25."},
+{t:"Convert exponential to log equation",f:"How do you convert bʸ = x to log form?",b:"bʸ = x means log_b(x) = y.",q:"Write 3⁴ = 81 as a log equation.",o:["log₄(81) = 3","log₈₁(3) = 4","log₃(81) = 4","log₃(4) = 81"],a:2,e:"Base 3, exponent 4 is the log, and 81 is the argument."},
+{t:"Practice with e and ln",f:"What are the key facts about e and ln?",b:"ln x = log_e(x). ln(eˣ) = x and e^(ln x) = x. To solve eˣ = k, take ln of both sides: x = ln k.",q:"Solve eˣ = 20.",o:["x = e²⁰","x = 20/e","x = ln 20","x = log 20"],a:2,e:"Take ln of both sides: x = ln 20 ≈ 3.0."},
+{t:"Rational equations",f:"What are the steps for solving a rational equation?",b:"Find the common denominator and multiply both sides by it. Solve. Then CHECK each answer. Any value that makes a denominator 0 is extraneous.",q:"Solve x/(x − 3) = 3/(x − 3).",o:["x = 3","x = 0","x = 6","No solution"],a:3,e:"Multiplying by (x − 3) gives x = 3. That makes the denominator 0, so it is extraneous."},
+{t:"Interpret polynomials in context",f:"In h(t) = −16t² + 64t + 5, what do the parts mean?",b:"The constant term is the starting value (h(0)). The leading coefficient's sign tells you if the graph opens down. The vertex is the max or min. Zeros are where the output is 0.",q:"In h(t) = −16t² + 64t + 5, what does the 5 represent?",o:["Maximum height","Time in the air","Initial height","Speed"],a:2,e:"h(0) = 5, the height at time 0."},
+{t:"Relative extrema (graph)",f:"What are relative extrema?",b:"A relative max or min is a turning point, higher or lower than the points near it. A polynomial of degree n has at most n − 1 turning points.",q:"A cubic's graph rises, peaks, falls, bottoms out, then rises. How many relative extrema does it have?",o:["1","2","3","0"],a:1,e:"One relative max and one relative min."},
+{t:"Features of a polynomial graph",f:"What features should you identify on a polynomial graph?",b:"x-intercepts (roots), y-intercept (f(0)), end behavior, turning points, and where it is increasing or decreasing.",q:"What is the y-intercept of f(x) = (x − 1)(x + 2)(x − 3)?",o:["−6","6","0","−1"],a:1,e:"f(0) = (−1)(2)(−3) = 6."},
+{t:"Factor a polynomial to find roots",f:"How do you factor and find the roots of x³ − 4x?",b:"Factor out the GCF first: x(x² − 4) = x(x − 2)(x + 2). Set each factor to 0: roots 0, 2, −2.",q:"What are the roots of x³ − 4x?",o:["0, 4","2, −2","0, 2, −2","4, −4"],a:2,e:"x(x − 2)(x + 2) = 0."},
+{t:"Graph a polynomial and state factors",f:"If the roots are −1, 2, and 5, what are the factors?",b:"Each root r gives a factor (x − r): (x + 1)(x − 2)(x − 5).",q:"A graph crosses the x-axis at −3 and 4. Which factors does it have?",o:["(x − 3)(x + 4)","(x + 3)(x − 4)","(x + 3)(x + 4)","(x − 3)(x − 4)"],a:1,e:"Root −3 gives (x + 3). Root 4 gives (x − 4)."},
+{t:"Even or odd degree and end behavior",f:"How do you read degree and end behavior from a graph?",b:"Even degree: both ends go the same direction. Odd degree: ends go opposite directions. Positive leading coefficient: right end goes up. Negative: right end goes down.",q:"A graph falls on the left and falls on the right. What can you say?",o:["Odd degree, positive leading coefficient","Even degree, negative leading coefficient","Even degree, positive leading coefficient","Odd degree, negative leading coefficient"],a:1,e:"Same direction means even. Falling on the right means negative."},
+{t:"Find roots and select equations from graphs",f:"A graph crosses at x = −2 and touches (bounces) at x = 1. What is a matching equation?",b:"Crossing means odd multiplicity. Touching and turning means even multiplicity. Equation: y = (x + 2)(x − 1)².",q:"A graph touches the x-axis at x = 3 and crosses at x = −1. Which equation fits?",o:["y = (x − 3)(x + 1)²","y = (x − 3)²(x + 1)","y = (x + 3)²(x − 1)","y = (x − 3)(x + 1)"],a:1,e:"Touch at 3 means (x − 3)². Cross at −1 means (x + 1)."},
+{t:"Multiplicity",f:"What does multiplicity tell you about a root?",b:"It is the exponent on the factor. Odd: the graph crosses (multiplicity 1 is a straight crossing, 3 flattens as it crosses). Even: the graph touches and turns around.",q:"For f(x) = x²(x − 4)³, what happens at x = 0?",o:["Crosses","Touches and turns","Vertical asymptote","Hole"],a:1,e:"Multiplicity 2 is even, so the graph touches and bounces."},
+{t:"Features of rational graphs",f:"How do you find asymptotes, intercepts, and holes of a rational function?",b:"Vertical asymptotes: zeros of the denominator that do not cancel. Holes: factors that cancel. x-intercepts: zeros of the numerator. Horizontal asymptote: compare degrees (equal: ratio of leading coefficients; top smaller: y = 0).",q:"What is the horizontal asymptote of (3x² + 1)/(x² − 4)?",o:["y = 0","y = 3","y = 2","x = 3"],a:1,e:"Degrees are equal, so y = 3/1 = 3."}
+];
+// Graph settings: [functions, xmin, xmax, ymin, ymax, dots]
+const G=[[["x**2-3*x+5"],-2,5,0,16],[["x**3+27"],-5,2,-20,60],[["x**2+5*x+6"],-5,1,-2,12],[["2*x**2-7*x-15"],-3,6,-25,15],[["5*x-14"],-1,5,-20,12],[["500*1.04**x"],0,30,0,1700],[["100*1.21**x"],0,6,0,320],[["80*.5**(x/5)"],0,20,0,90],[["2**(x+1)-1"],1,5,0,35,1],[["2*x+1","2*x-3"],-4,4,-8,8],[["2*x**2-10*x+8"],-1,6,-5,20],[["4*x+1"],0,10,0,45,1],[["log(x)/log(5)"],.01,30,-3,3],[["3**x","log(x)/log(3)","x"],-3,5,-3,6],[["exp(x)","log(x)"],-3,4,-3,8],[["x/(x-3)","3/(x-3)"],-3,8,-6,6],[["-16*(x**2)+64*x+5"],0,4.2,-5,75],[["x**3-3*x"],-2.5,2.5,-4,4],[["(x-1)*(x+2)*(x-3)"],-3,4,-15,15],[["x**3-4*x"],-3,3,-6,6],[["(x+1)*(x-2)*(x-5)"],-2,6,-30,30],[["-(x**4)+4*x**2"],-3,3,-8,6],[["(x+2)*(x-1)**2"],-3,3,-8,12],[["x**2*(x-4)**3"],-1,5,-30,30],[["(x+1)/(x-2)","1"],-6,10,-6,6]];
+// What each video walks you through
+const V=["Shows how to plug c into f(x) to get the remainder, and checks it against long division.","Explains why f(c) = 0 means (x − c) is a factor, with practice testing possible factors.","Walks through the box method, filling in the box to find each term of the quotient.","Practices FOIL and the box on binomials, including ones with negatives.","Shows how to distribute, watch signs, and combine like terms in longer expressions.","Breaks down starting value and growth factor, and turns percent change into a decimal.","Explains how to use exponent rules to change the time period in an exponential model.","Works examples with the half-life and doubling formulas, including how to find the exponent.","Teaches how to build and evaluate a rule that uses the previous term.","Compares slopes and intercepts to decide between 0, 1, or infinite solutions.","Derives the −b/a and c/a shortcuts and uses them without solving the equation.","Builds the formula from the first term and common difference, then finds far-away terms.","Practices rewriting log statements as powers by moving the base and exponent.","Does the reverse: reads a power and writes the matching log.","Explains the number e and how ln undoes e to a power, then solves equations with it.","Solves by clearing denominators, then shows how to check for extraneous answers.","Interprets coefficients, the constant term, vertex, and zeros in real situations.","Shows how to spot turning points on a graph and tell a relative max from a min.","Reads intercepts, end behavior, and turning points off a polynomial graph.","Factors out the GCF, factors what remains, and sets each factor to zero.","Turns roots into factors and sketches the matching graph.","Uses the degree and leading coefficient to predict where both ends of the graph go.","Reads roots from a graph and picks the equation that matches crossings and bounces.","Shows how the exponent on a factor changes whether the graph crosses or bounces.","Finds vertical and horizontal asymptotes, holes, and intercepts of a rational function."];
+
+// ---- Random question generators (new numbers every time) ----
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[ri(0,a.length-1)],nz=(a,b)=>{let v;do v=ri(a,b);while(!v);return v};
+const S=n=>[...String(n)].map(d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join(""),B=n=>[...String(n)].map(d=>"₀₁₂₃₄₅₆₇₈₉"[d]).join("");
+const P=cs=>{const n=cs.length-1;let s="";cs.forEach((c,i)=>{const d=n-i;if(!c)return;const a=Math.abs(c);s+=(s?(c<0?" − ":" + "):(c<0?"−":""))+(a==1&&d>0?"":a)+(d>0?"x"+(d>1?S(d):""):"")});return s||"0"};
+const E=cs=>cs.map((c,i)=>`(${c})*x**${cs.length-1-i}`).join("+"),ev=(cs,x)=>cs.reduce((a,c)=>a*x+c,0);
+const F=r=>r<0?`(x + ${-r})`:r?`(x − ${r})`:"x",FE=r=>`(x-(${r}))`;
+const GEN=[
+()=>{const k=ri(1,4)*pk([1,-1]),b=ri(-5,5),c=ri(-6,9),r=ev([1,b,c],k);return{q:`What is the remainder when f(x) = ${P([1,b,c])} is divided by (x ${k<0?"+":"−"} ${Math.abs(k)})?`,c:r,w:[ev([1,b,c],-k),r+k,r-2,r+3],e:`Remainder Theorem: f(${k}) = ${r}.`,g:[[E([1,b,c])],-4,5,null,null]}},
+()=>{const r=ri(1,5);let s;do s=ri(1,5);while(s==r);return{q:`Which is a factor of x² + bx + c = ${P([1,-(r+s),r*s])}?`,c:F(r),w:[F(-r),F(-s),`(x − ${r+s})`],e:`It factors as ${F(r)}${F(s)}, since ${r} and ${s} add to ${r+s} and multiply to ${r*s}.`,g:[[E([1,-(r+s),r*s])],-1,Math.max(r,s)+2,null,null]}},
+()=>{const m=ri(1,6);let n;do n=ri(1,6);while(n==m);return{q:`Divide ${P([1,m+n,m*n])} by (x + ${m}). What is the quotient?`,c:`x + ${n}`,w:[`x + ${m}`,`x − ${n}`,`x + ${m+n}`],e:`(x + ${m})(x + ${n}) = ${P([1,m+n,m*n])}.`,g:[[E([1,m+n,m*n])],-Math.max(m,n)-2,2,null,null]}},
+()=>{const a=ri(1,3),c=ri(1,3),b=nz(-6,6),d=nz(-6,6),r=cs=>P(cs);return{q:`Multiply: (${P([a,b])})(${P([c,d])})`,c:r([a*c,a*d+b*c,b*d]),w:[r([a*c,a*d+b*c,-b*d]),r([a*c,a*d-b*c,b*d]),r([a*c,-(a*d+b*c),b*d]),r([a*c,a*d+b*c+1,b*d])],e:`FOIL: ${a*c}x² + ${a*d}x + ${b*c}x + ${b*d}, then combine like terms.`,g:[[E([a*c,a*d+b*c,b*d])],-4,4,null,null]}},
+()=>{const a=ri(2,5),b=ri(1,5),c=ri(2,4),d=ri(1,3),e=ri(1,5),r=cs=>P(cs);return{q:`Simplify: ${a}(x + ${b}) − ${c}(${d>1?d:""}x − ${e})`,c:r([a-c*d,a*b+c*e]),w:[r([a-c*d,a*b-c*e]),r([a+c*d,a*b+c*e]),r([a-c*d,-a*b+c*e]),r([a-c*d+1,a*b+c*e])],e:`Distribute: ${a}x + ${a*b} − ${c*d}x + ${c*e}. Combine like terms.`,g:[[E([a-c*d,a*b+c*e])],-4,4,null,null]}},
+()=>{const A=pk([100,250,500,800,1200]),r=ri(2,15),up=Math.random()<.5,f=(up?1+r/100:1-r/100).toFixed(2);return{q:`In f(t) = ${A}(${f})ᵗ, what does ${f} tell you?`,c:`${r}% ${up?"growth":"decay"} per period`,w:[`${r}% ${up?"decay":"growth"} per period`,`${up?100+r:100-r}% ${up?"growth":"decay"} per period`,`${+(r/10).toFixed(1)}% ${up?"growth":"decay"} per period`],e:`${f} = ${up?"1 + ":"1 − "}${r/100}, so each period the amount ${up?"grows":"shrinks"} by ${r}%.`,g:[[`${A}*${f}**x`],0,15,null,null]}},
+()=>{const m=pk([1.1,1.2,1.3,1.5,2]),A=pk([50,100,200]),bs=+(m*m).toFixed(2);return{q:`P = ${A}(${bs})ᵗ, t in years. Which is an equivalent form?`,c:`${A}(${m})²ᵗ`,w:[`${A}(${m})ᵗ`,`${A}(${m})^(t/2)`,`${A}(${+(m*2).toFixed(2)})ᵗ`],e:`${bs} = ${m}², so (${bs})ᵗ = (${m})²ᵗ. The rate ${m} applies every half-year.`,g:[[`${A}*${bs}**x`],0,5,null,null]}},
+()=>{const h=pk([2,3,4,5,6,10]),n=ri(2,4),dbl=Math.random()<.4,A=pk([40,60,80,120,160,200]),t=n*h,r=dbl?A*2**n:A/2**n;return{q:`${dbl?`A population of ${A} doubles`:`A ${A} g sample has a half-life of ${h} days. Starting at ${A} g, it halves`} every ${h} days. ${dbl?"How many after":"How much is left after"} ${t} days?`,c:r,w:dbl?[A*2*n,A*2**(n+1),A*2**(n-1)]:[A/(2*n),A/2**(n+1),A/2**(n-1)],e:`${t} days is ${n} periods, so ${A} ${dbl?"× 2":"× ½"}^${n} = ${r}.`,g:[[dbl?`${A}*2**(x/${h})`:`${A}*.5**(x/${h})`],0,t*1.5,null,null]}},
+()=>{const s=ri(1,5),m=ri(2,3),k=nz(-2,4),a=[s];for(let i=0;i<3;i++)a.push(m*a[i]+k);return{q:`a₁ = ${s}, aₙ = ${m}aₙ₋₁ ${k<0?"−":"+"} ${Math.abs(k)}. What is a₄?`,c:a[3],w:[a[2],m*a[3]+k,m*a[2]-k,a[1]+a[2]],e:`a₂ = ${a[1]}, a₃ = ${a[2]}, a₄ = ${a[3]}.`}},
+()=>{const m=nz(-3,4),b=nz(-5,5),t=pk([0,1,2]);let m2=m,b2=b+nz(-4,4),L=y=>`y = ${P([m,y])}`,l2=L(b2),c="None";if(t==1){c="One";m2=m+nz(-3,3);l2=`y = ${P([m2,b2])}`}if(t==2){c="Infinitely many";b2=b;l2=`2y = ${P([2*m,2*b])}`}const ops=["None","One","Two","Infinitely many"];return{q:`How many solutions does this system have? ${L(b)}  and  ${l2}`,c,w:ops.filter(o=>o!=c),e:t==0?"Same slope, different intercepts: parallel lines never meet.":t==1?"Different slopes: the lines cross exactly once.":"Dividing the second equation by 2 gives the first. It is the same line.",g:[[`${m}*x+${b}`,t==2?`${m}*x+${b}`:`${m2}*x+${b2}`],-5,5,-10,10]}},
+()=>{const a=ri(1,3),r=ri(-3,5),s=ri(-3,5),sum=Math.random()<.5,b=-a*(r+s),c=a*r*s,v=sum?r+s:r*s;return{q:`What is the ${sum?"sum":"product"} of the roots of ${P([a,b,c])} = 0?`,c:v,w:[-v,a*v,sum?r*s:r+s,v+1],e:`${sum?"Sum = −b/a":"Product = c/a"} = ${v}.`,g:[[E([a,b,c])],Math.min(r,s)-2,Math.max(r,s)+2,null,null]}},
+()=>{const a=ri(-5,10),d=nz(-6,7),n=ri(8,20),v=a+(n-1)*d;return{q:`Find term ${n} of the arithmetic sequence ${[0,1,2,3].map(i=>a+i*d).join(", ")}, ...`,c:v,w:[v+d,v-d,a+n*d-d*2,n*d],e:`aₙ = ${a} + (${n} − 1)(${d}) = ${v}.`,g:[[`(${d})*x+(${a-d})`],1,n,null,null,1]}},
+()=>{const b=ri(2,5),y=ri(2,4),x=b**y;return{q:`Write log${B(b)}(${x}) = ${y} in exponential form.`,c:`${b}${S(y)} = ${x}`,w:[`${y}${S(b)} = ${x}`,`${b}${S(x)} = ${y}`,`${x}${S(y)} = ${b}`],e:`Base ${b}, exponent ${y}, result ${x}.`,g:[[`log(x)/log(${b})`],.05,Math.min(x+3,30),-3,4]}},
+()=>{const b=ri(2,5),y=ri(2,4),x=b**y;return{q:`Write ${b}${S(y)} = ${x} as a logarithm.`,c:`log${B(b)}(${x}) = ${y}`,w:[`log${B(y)}(${x}) = ${b}`,`log${B(x)}(${b}) = ${y}`,`log${B(b)}(${y}) = ${x}`],e:`The base ${b} stays the base, and the exponent ${y} is the log.`,g:[[`${b}**x`,`log(x)/log(${b})`,"x"],-3,5,-3,6]}},
+()=>{if(Math.random()<.5){const k=ri(2,50);return{q:`Solve eˣ = ${k}`,c:`x = ln ${k}`,w:[`x = e${S(k)}`,`x = ${k}/e`,`x = log ${k}`],e:`Take ln of both sides: x = ln ${k}.`}}const m=ri(1,4);return{q:`Solve ln x = ${m}`,c:`x = e${S(m)}`,w:[`x = ${m}e`,`x = ln ${m}`,`x = ${m}/e`],e:`Rewrite in exponential form: x = e${S(m)}.`}},
+()=>{if(Math.random()<.5){const a=ri(2,6);return{q:`Solve x/(x − ${a}) = ${a}/(x − ${a})`,c:"No solution",w:[`x = ${a}`,"x = 0",`x = ${2*a}`],e:`Multiplying through gives x = ${a}, which makes the denominator 0. It is extraneous.`,g:[["x/(x-"+a+")",a+"/(x-"+a+")"],-3,2*a+3,-8,8]}}const b=ri(2,5),q=ri(2,6),a=b*q;return{q:`Solve ${a}/x = ${b}`,c:`x = ${q}`,w:[`x = ${b}`,`x = ${a}`,`x = ${-q}`],e:`Multiply by x: ${a} = ${b}x, so x = ${q}.`,g:[[`${a}/x`,`${b}`],-2*q,2*q,-3*b,3*b]}},
+()=>{const v=pk([32,48,64,80]),h=ri(3,20);if(Math.random()<.5)return{q:`h(t) = −16t² + ${v}t + ${h} gives a ball's height in feet. What is its height after 1 second?`,c:v+h-16,w:[v+h+16,v-16,h-16,v+h],e:`h(1) = −16 + ${v} + ${h} = ${v+h-16}.`,g:[[E([-16,v,h])],0,v/16+.6,null,null]};return{q:`In h(t) = −16t² + ${v}t + ${h}, which number is the starting height?`,c:h,w:[v,16,v+h],e:`h(0) = ${h}.`,g:[[E([-16,v,h])],0,v/16+.6,null,null]}},
+()=>{const d=ri(3,7);return{q:`At most how many turning points can a degree-${d} polynomial have?`,c:d-1,w:[d,d+1,d-2],e:`A degree-n polynomial has at most n − 1 turning points.`}},
+()=>{const a=nz(-5,5);let b,c;do b=nz(-5,5);while(b==a);do c=nz(-5,5);while(c==a||c==b);return{q:`What is the y-intercept of f(x) = ${F(a)}${F(b)}${F(c)}?`,c:-a*b*c,w:[a*b*c,a+b+c,-(a+b+c),0],e:`f(0) = (${-a})(${-b})(${-c}) = ${-a*b*c}.`,g:[[FE(a)+"*"+FE(b)+"*"+FE(c)],Math.min(a,b,c)-1,Math.max(a,b,c)+1,null,null]}},
+()=>{const a=ri(2,6);return{q:`What are the roots of x³ − ${a*a}x?`,c:`0, ${a}, −${a}`,w:[`${a}, −${a}`,`0, ${a*a}`,`0, −${a}`],e:`x(x − ${a})(x + ${a}) = 0.`,g:[[`x**3-${a*a}*x`],-a-1,a+1,null,null]}},
+()=>{const r=[];while(r.length<3){const v=nz(-5,5);if(!r.includes(v))r.push(v)}const f=(a,fl)=>a.map((v,i)=>F(fl.includes(i)?-v:v)).join("");return{q:`A graph crosses the x-axis at ${r.join(", ")}. Which is a factored form?`,c:f(r,[]),w:[f(r,[0,1,2]),f(r,[0]),f(r,[2])],e:`Each root r gives a factor (x − r).`,g:[[r.map(FE).join("*")],Math.min(...r)-1,Math.max(...r)+1,null,null]}},
+()=>{const c=nz(-5,5),d=ri(2,7),odd=d%2,L=odd?(c>0?"Down on the left, up on the right":"Up on the left, down on the right"):(c>0?"Up on both sides":"Down on both sides");return{q:`Describe the end behavior of f(x) = ${c<0?"−":""}${Math.abs(c)>1?Math.abs(c):""}x${S(d)} + ... (leading term).`,c:L,w:["Down on the left, up on the right","Up on the left, down on the right","Up on both sides","Down on both sides"].filter(o=>o!=L),e:`Degree ${d} is ${odd?"odd":"even"} (${odd?"ends go opposite ways":"ends match"}). A ${c>0?"positive":"negative"} leading coefficient means the right end goes ${c>0?"up":"down"}.`,g:[[`(${c})*x**${d}`],-2,2,null,null]}},
+()=>{const p=nz(-4,4);let q;do q=nz(-4,4);while(q==p);return{q:`A graph touches the x-axis at x = ${p} and crosses at x = ${q}. Which equation matches?`,c:`y = ${F(p)}²${F(q)}`,w:[`y = ${F(p)}${F(q)}²`,`y = ${F(-p)}²${F(-q)}`,`y = ${F(p)}${F(q)}`],e:`Touching and turning means even multiplicity at ${p}, and crossing means odd multiplicity at ${q}.`,g:[[`(x-(${p}))**2*(x-(${q}))`],Math.min(p,q)-1,Math.max(p,q)+1,null,null]}},
+()=>{const a=nz(-4,4),m=ri(1,4);let b;do b=nz(-4,4);while(b==a);const n=ri(1,3),ops=["Crosses the axis","Touches and turns around","Vertical asymptote","Hole"],c=ops[m%2?0:1];return{q:`For f(x) = ${F(a)}${S(m)}${F(b)}${S(n)}, what happens at x = ${a}?`,c,w:ops.filter(o=>o!=c),e:`The exponent ${m} is ${m%2?"odd, so the graph crosses":"even, so the graph touches and turns"}.`,g:[[`(x-(${a}))**${m}*(x-(${b}))**${n}`],Math.min(a,b)-1,Math.max(a,b)+1,null,null]}},
+()=>{const cc=ri(1,3),k=ri(1,4),v=nz(-4,4),a=cc*k;let b;do b=nz(-5,5);while(a*v+b==0);const den=`${cc>1?cc:""}x ${v>0?"−":"+"} ${Math.abs(cc*v)}`,ha=Math.random()<.5;return{q:`For f(x) = (${P([a,b])})/(${den}), what is the ${ha?"horizontal":"vertical"} asymptote?`,c:ha?`y = ${k}`:`x = ${v}`,w:ha?[`y = ${a}`,`x = ${k}`,`y = ${-k}`]:[`x = ${-v}`,`y = ${v}`,`x = ${a}`],e:ha?`Equal degrees: y = ${a}/${cc} = ${k}.`:`The denominator is 0 at x = ${v}.`,g:[[`(${a}*x+(${b}))/(${cc}*x-(${cc*v}))`,`${k}`],v-6,v+6,-10,10]}}
+];
+function mkQ(k){const x=T[k],g=GEN[k]?GEN[k]():{q:x.q,c:x.o[x.a],w:x.o.filter((_,i)=>i!=x.a),e:x.e};
+ const w=[...new Set(g.w.map(String))].filter(v=>v!=String(g.c));["None of these","Cannot be determined","All of these"].forEach(v=>{if(w.length<3)w.push(v)});
+ return{k,t:x.t,q:g.q,e:g.e,g:g.g,sh:shuf([{t:g.c,ok:1},...w.slice(0,3).map(t=>({t,ok:0}))])}}
+const $=s=>document.querySelector(s), app=$("#app"), nav=$("#nav");
+const tabs=["Topics","Flashcards","Quiz","Videos"]; let tab=0;
+nav.innerHTML=tabs.map((n,i)=>`<button role="tab" data-i="${i}">${n}</button>`).join("");
+nav.onclick=e=>{if(e.target.dataset.i){tab=+e.target.dataset.i;render()}};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const yt=t=>"https://www.youtube.com/results?search_query="+encodeURIComponent("Algebra 2 "+t);
+const topicOpts=sel=>`<select id="tsel" aria-label="Topic"><option value="-1">All topics</option>${T.map((x,i)=>`<option value="${i}" ${sel==i?"selected":""}>${x.t}</option>`).join("")}</select>`;
+const COL=["#ff3b5c","#00e676","#ffd600","#ff9100"];
+function step(r){const p=Math.pow(10,Math.floor(Math.log10(r/4))),n=r/4/p;return p*(n<1.5?1:n<3.5?2:5)}
+function graph(i,c){try{return graph2(i,c)}catch(e){return `<div class="cap">Graph unavailable for this topic.</div>`}}
+function graph2(i,c){
+ let [fs,x0,x1,y0,y1,dots]=c||G[i];const W=360,H=300,P=26,fn=fs.map(s=>new Function("x","with(Math){return "+s+"}"));if(y0==null){let lo=1/0,hi=-1/0;for(let j=0;j<=200;j++){const v=fn[0](x0+(x1-x0)*j/200);if(isFinite(v)){lo=Math.min(lo,v);hi=Math.max(hi,v)}}const pd=(hi-lo)*.12||1;y0=lo-pd;y1=hi+pd}
+ const X=x=>P+(x-x0)/(x1-x0)*(W-2*P),Y=y=>H-P-(y-y0)/(y1-y0)*(H-2*P);
+ let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph for ${T[i].t}"><clipPath id="c${i}"><rect x="${P}" y="${P}" width="${W-2*P}" height="${H-2*P}"/></clipPath>`;
+ for(let v=Math.ceil(x0/step(x1-x0))*step(x1-x0);v<=x1;v+=step(x1-x0)) o+=`<line x1="${X(v)}" x2="${X(v)}" y1="${P}" y2="${H-P}" stroke="#2a2a30"/><text x="${X(v)}" y="${H-8}" fill="#888" font-size="10" text-anchor="middle">${+v.toFixed(2)}</text>`;
+ for(let v=Math.ceil(y0/step(y1-y0))*step(y1-y0);v<=y1;v+=step(y1-y0)) o+=`<line y1="${Y(v)}" y2="${Y(v)}" x1="${P}" x2="${W-P}" stroke="#2a2a30"/><text x="${P-4}" y="${Y(v)+3}" fill="#888" font-size="10" text-anchor="end">${+v.toFixed(2)}</text>`;
+ if(y0<0&&y1>0)o+=`<line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="#fff" stroke-width="1.5"/>`;
+ if(x0<0&&x1>0)o+=`<line y1="${P}" y2="${H-P}" x1="${X(0)}" x2="${X(0)}" stroke="#fff" stroke-width="1.5"/>`;
+ o+=`<g clip-path="url(#c${i})">`;
+ fn.forEach((f,k)=>{let d="",pen=false,N=500,R=y1-y0;
+  for(let j=0;j<=N;j++){const x=x0+(x1-x0)*j/N,y=f(x);
+   if(!isFinite(y)||y>y1+R||y<y0-R){pen=false;continue}
+   d+=(pen?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1);pen=true}
+  o+=`<path d="${d}" fill="none" stroke="${COL[k]}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(dots&&k==0)for(let n=Math.ceil(x0);n<=x1;n++)o+=`<circle cx="${X(n)}" cy="${Y(f(n))}" r="5" fill="#fff" stroke="${COL[0]}" stroke-width="2"/>`});
+ return o+`</g></svg><div class="cap">${fs.map(s=>"y = "+s.replace(/\*\*/g,"^").replace(/\*/g,"·")).join("   |   ")}</div>`;
+}
+let fc={d:[],i:0,back:false,f:-1}, qz={d:[],i:0,score:0,miss:[],done:false,f:-1,ans:false,st:0};
+const idx=x=>T.indexOf(x);
+function render(){[...nav.children].forEach((b,i)=>b.setAttribute("aria-selected",i==tab));[topics,flash,quiz,videos][tab]()}
+function topics(){app.innerHTML=T.map((x,i)=>`<div class="panel grid"><div><span class="chip">Topic ${i+1}</span><h2>${x.t}</h2><p>${x.b}</p><div class="vid"><b>In the video:</b> ${V[i]}</div><a class="btn p" href="${yt(x.t)}" target="_blank" rel="noopener">Find videos</a></div><div>${graph(i)}</div></div>`).join("")}
+function flash(){
+ if(!fc.d.length) fc.d=shuf(fc.f<0?T:[T[fc.f]]);
+ const c=fc.d[fc.i],k=idx(c);
+ app.innerHTML=`<div class="row">${topicOpts(fc.f)}<button class="btn s" id="sh">Shuffle</button></div>
+ <div class="grid"><div><div class="fc ${fc.back?"back":""}" id="card" tabindex="0" role="button" aria-label="Flip card">${fc.back?c.b:c.f}</div>
+ <div class="row"><button class="btn s" id="pv">Back</button><button class="btn p" id="fl">Flip</button><button class="btn s" id="nx">Next</button></div><span class="tag">Card ${fc.i+1} of ${fc.d.length}: ${c.t}</span></div>
+ <div class="panel" style="margin:0">${graph(k)}</div></div>`;
+ $("#tsel").onchange=e=>{fc={d:[],i:0,back:false,f:+e.target.value};flash()};
+ $("#sh").onclick=()=>{fc.d=shuf(fc.d);fc.i=0;fc.back=false;flash()};
+ const flip=()=>{fc.back=!fc.back;flash();$("#card").focus()};
+ $("#card").onclick=flip;$("#fl").onclick=flip;
+ $("#card").onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();flip()}};
+ $("#nx").onclick=()=>{fc.i=(fc.i+1)%fc.d.length;fc.back=false;flash()};
+ $("#pv").onclick=()=>{fc.i=(fc.i-1+fc.d.length)%fc.d.length;fc.back=false;flash()};
+}
+function startQuiz(f,ks){ks=ks||(f<0?shuf([...Array(T.length).keys()]).slice(0,15):Array.from({length:GEN[f]?8:1},()=>f));qz={d:ks.map(mkQ),i:0,score:0,miss:[],done:false,f,ans:false,st:0}}
+function quiz(){
+ if(!qz.d.length) startQuiz(-1);
+ if(qz.done){
+  app.innerHTML=`<div class="panel"><div class="big">${qz.score} / ${qz.d.length}</div><p>${qz.score==qz.d.length?"Perfect score. You're ready.":"Review the topics you missed, then go again."}</p>
+  ${qz.miss.length?"<h2>Missed</h2>"+qz.miss.map(x=>`<div class="vid">${x.t}: <a style="color:var(--y)" href="${yt(x.t)}" target="_blank" rel="noopener">watch a video</a></div>`).join(""):""}
+  <div class="row"><button class="btn p" id="again">New random quiz</button>${qz.miss.length?'<button class="btn s" id="rm">Retry missed topics</button>':""}</div></div>`;
+  $("#again").onclick=()=>{startQuiz(qz.f);quiz()};
+  if(qz.miss.length)$("#rm").onclick=()=>{startQuiz(qz.f,qz.miss.map(x=>x.k));quiz()};
+  return;
+ }
+ const x=qz.d[qz.i],k=x.k;
+ app.innerHTML=`<div class="row">${topicOpts(qz.f)}<span class="tag">Question ${qz.i+1} of ${qz.d.length}. Score ${qz.score}</span>${qz.st>1?`<span class="streak">${qz.st} in a row</span>`:""}</div>
+ <div class="grid"><div class="panel" style="margin:0"><span class="chip">${x.t}</span><h2>${x.q}</h2>${x.sh.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join("")}<div id="fb"></div></div>
+ <div class="panel" style="margin:0">${graph(k,x.g)}${x.g?"":'<div class="cap">Example graph for this topic.</div>'}</div></div>`;
+ $("#tsel").onchange=e=>{startQuiz(+e.target.value);quiz()};
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  if(qz.ans)return;qz.ans=true;
+  const ok=x.sh[b.dataset.i].ok;
+  app.querySelectorAll(".opt").forEach((o,i)=>{o.disabled=true;if(x.sh[i].ok)o.classList.add("good")});
+  if(ok){qz.score++;qz.st++}else{b.classList.add("bad");qz.miss.push(x);qz.st=0}
+  $("#fb").innerHTML=`<div class="exp"><b>${ok?"Correct!":"Not quite."}</b> ${x.e}</div><div class="row"><button class="btn p" id="nq">${qz.i+1<qz.d.length?"Next question":"See score"}</button><a class="btn s" href="${yt(x.t)}" target="_blank" rel="noopener">Watch a video</a></div>`;
+  $("#nq").onclick=()=>{qz.ans=false;if(qz.i+1<qz.d.length)qz.i++;else qz.done=true;quiz()};$("#nq").focus();
+ });
+}
+function videos(){
+ const ch=[["Khan Academy","Full Algebra 2 course with practice"],["The Organic Chemistry Tutor","Long worked-example videos"],["Mario's Math Tutoring","Short, clear walkthroughs"],["Professor Leonard","Lecture style with many examples"]];
+ app.innerHTML=`<div class="panel"><h2>Channels worth searching</h2>${ch.map(c=>`<div class="vid"><b>${c[0]}</b>: ${c[1]}</div>`).join("")}</div>
+ <div class="panel"><h2>Videos by topic</h2><p class="tag">Each button opens YouTube search results in a new tab. The note says what a good video on that topic should cover.</p>${T.map((x,i)=>`<div class="vid"><b>${x.t}</b><br>${V[i]}<div class="row"><a class="btn p" href="${yt(x.t)}" target="_blank" rel="noopener">Search YouTube</a></div></div>`).join("")}</div>`;
+}
+render();
+</script></body></html>
